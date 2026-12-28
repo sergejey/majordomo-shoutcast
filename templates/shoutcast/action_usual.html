@@ -57,18 +57,18 @@
 
 <div>
 <ul class="nav nav-tabs">
-    <li [#if MODE==""#] class="active"[#endif#]><a href="?"><i class="glyphicon glyphicon-home"></i> Home</a></li>
-    <li [#if MODE=="top"#] class="active"[#endif#]><a href="?mode=top"><i class="glyphicon glyphicon-tower"></i> Top 500</a></li>
+    <li [#if MODE==""#] class="active"[#endif#]><a href="?"><i class="glyphicon glyphicon-home"></i> <#LANG_SHOUTCAST_HOME#></a></li>
+    <li [#if MODE=="top"#] class="active"[#endif#]><a href="?mode=top"><i class="glyphicon glyphicon-tower"></i> <#LANG_SHOUTCAST_TOP500#></a></li>
     <li [#if MODE=="genres"#] class="active"[#endif#]><a href="?mode=genres"><i class="glyphicon glyphicon-music"></i> <#LANG_CATEGORIES#></a></li>
     <li [#if MODE=="search"#] class="active"[#endif#]><a href="?mode=search"><i class="glyphicon glyphicon-search"></i> <#LANG_SEARCH#></a></li>
-    <li [#if MODE=="play"#] class="active"[#endif#]><a href="?mode=play"><i class="glyphicon glyphicon-play"></i> Playback</a></li>
+    <li [#if MODE=="play"#] class="active"[#endif#]><a href="?mode=play"><i class="glyphicon glyphicon-play"></i> <#LANG_SHOUTCAST_PLAYBACK#></a></li>
 </ul>
 </div>
 
 <div id="now_play" style="display:none">
     <h1 id="now_play_title"></h1>
     <div id="now_play_result"></div>
-   [<a href="#" onClick="return addToFavoritesStation();">Add to favorites</a><span id="now_play_add"></span>]
+   [<a href="#" onClick="return addToFavoritesStation();"><#LANG_SHOUTCAST_ADD_TO_FAVORITES#></a><span id="now_play_add"></span>]
     [<a href="#" onClick="$('#now_play_code').toggle();return false;"><#LANG_CODE#></a>]
     <div id="now_play_code" style="display:none">&nbsp;<pre>getURL(BASE_URL.ROOTHTML.'apps/shoutcast.html?mode=playnow&terminal=MAIN&station_id=<span id="now_play_id"></span>',0);</pre></div>
 </div>
@@ -78,7 +78,7 @@
 
  [#if STREAM_URL!=""#]
  [#else STREAM_URL#]
-    <p>Stream is not selected.</p>
+    <p><#LANG_SHOUTCAST_STREAM_NOT_SELECTED#></p>
  [#endif STREAM_URL#]
 [#module name="app_player" action="" play="<#STREAM_URL#>" #]
 [#endif MODE#]
@@ -87,7 +87,7 @@
  [#if STATIONS#]
   [#inc stations.html#]
  [#else#]
-<p>No items in favorites.</p>
+<p><#LANG_SHOUTCAST_NO_FAVORITES#></p>
  [#endif STATIONS#]
 [#endif#]
 
